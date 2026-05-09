@@ -57,15 +57,15 @@ export function ScrubVideoHero() {
 
   // ── Set up ScrollTrigger once frames are ready ───────────────────
   useEffect(() => {
-    const section = sectionRef.current
-    const canvas  = canvasRef.current
-    if (!section || !canvas) return
+    const section = sectionRef.current as HTMLElement
+    const canvas  = canvasRef.current as HTMLCanvasElement
+    if (!sectionRef.current || !canvasRef.current) return
 
     const ctx = canvas.getContext('2d')!
 
     function resize() {
-      canvas.width  = section!.clientWidth
-      canvas.height = section!.clientHeight
+      canvas.width  = section.clientWidth
+      canvas.height = section.clientHeight
       const f = framesRef.current[0]
       if (f?.complete && f.naturalWidth) drawFrame(ctx, f, canvas.width, canvas.height)
     }
